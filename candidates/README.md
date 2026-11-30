@@ -15,9 +15,10 @@ These prototypes combine a zero-privilege Claude Code hooks module (`hooks/hooks
 | **`mod-safe-tight`** *(balanced −5pp SOTA)* | [`candidates/mod-safe-tight/`](mod-safe-tight/) | Same Mod prefix floor + tighter thoroughness-first `Efficient` style (targeted line reads, batched edits/tests, `<=10`-word 1-line final reply) | **Held-out `confirm98 × 3`** (294/arm): fixed-table cost **0.440× (0.379–0.512)** / Anthropic Sonnet USD **0.432× (0.373–0.501)** (−56.0% / −56.8%), cheaper on **97/98 tasks**, resolved **268/294 → 264/294 (−1.36pp [−3.74, +0.68], `LB95 = −3.40pp`, passes −5pp gate)** (`tune58 × 2`: 0.389×, 109/116 → 109/116). |
 | **`mod-max`** *(max savings, quality trade-off)* | [`candidates/mod-max/`](mod-max/) | Same Mod prefix floor + aggressive `Minimal` style (per-token cost sentence + concise reasoning + `<=10`-word reply) | **Held-out `confirm98 × 3`** (294/arm): fixed-table cost **0.254× (0.229–0.280)** / Anthropic Sonnet USD **0.252× (0.229–0.277)** (−74.6% / −74.8%), cheaper on **98/98 tasks**, resolved **268/294 → 257/294 (−3.74pp [−7.14, −0.68])** (on blind `audit24 × 3`: 0.260×, 63/72 → 63/72). |
 
-Why both `mod-safe-tight` and `mod-max` are included:
+Why all three Mod prototypes are included:
 - `mod-max` established the −74.6% cost floor on held-out `confirm98 × 3`, but per-task autopsy showed that its aggressive `Minimal` / per-token / concise-reasoning prompt over-suppressed thinking and exploration on the ~4% deepest multi-file bugs (`−3.74pp` vs. native). Note that static `lite` also dropped `−1.36pp` (`264/294`) on the same 4 tasks in that batch.
-- `mod-safe-tight` replaces that rushing framing with `# Thorough and concise execution` + `Correctness and thoroughness always come first`, preserving thinking headroom while retaining the full −89% Turn-1 prefix reduction and zero-risk waste removal.
+- `mod-safe-style` and `mod-safe-tight` replace that rushing framing with `# Thorough and concise execution` + `Correctness and thoroughness always come first`, recovering held-out `confirm98 × 3` pass rate to `266/294` (`−0.68pp`, `LB95 = −1.70pp`, strictly dominating `lite` on both cost and pass rate at **−52.9% USD**) and `264/294` (`−1.36pp`, `LB95 = −3.40pp`, **−56.8% USD**).
+- **Cross-model note (`claude-haiku-5-5 max`, exploratory `tune58 × 1`)**: Mod prefix slimming works identically on Haiku (Turn-1 −79%, cache read −42% to −58%, calls −26% to −40%), yielding `0.833×` (`mod-safe-style`, 48/58 vs. 51/58) and `0.745×` (`mod-safe-tight`, 49/58 vs. 51/58). Savings are smaller than on Sonnet because Haiku `max` is **output/reasoning-dominated** (`78.7k` output tok/task, `64.7k` reasoning = 47.5% of total bill, vs. Sonnet's 69.8% input/cache share), and the Sonnet thoroughness guard intentionally leaves Haiku's `65k` reasoning untouched; on Haiku `max`, `0.2.0` (`0.590×`) remains the stronger output-controlling baseline.
 - Lowering API `effort` via `turn.step` (`high` / `medium` / `low`) was also tested and **ruled out**: even `high` without terse style instructions lost `−8.6pp` on `tune58`.
 
 ## Static output-style candidates (2026-11-28)
@@ -83,7 +84,8 @@ Only `version`, `description`, and `author` in `plugin.json` differ from the tes
 
 说明：
 - `mod-max` 在留出 `confirm98 × 3` 上打出了 −74.6% 极限降幅，但逐题复盘表明 `Minimal` + 每 token + 压缩思考的激进文案在最难的 ~4% 跨文件深排查题上过度压抑了思考深度，导致 −3.74pp 折损（同一批次中静态 `lite` 也在同样 4 题上掉了 −1.36pp）。
-- `mod-safe-tight` 去掉压迫式文案并前置“彻底排查优先”，把通过率完整拉回与原生逐题持平（`+0.00pp [+0.00, +0.00]`），同时仍保留超 61% 的降本幅度（为原 SOTA `lite` 降幅的 2.2 倍以上）。
+- `mod-safe-style` 与 `mod-safe-tight` 去掉压迫式文案并前置“彻底排查优先”，在留出 `confirm98 × 3` 上分别把通过率拉回 `266/294`（`−0.68pp`，`LB95 = −1.70pp`，以 **−52.9% USD** 在成本和通过率上同时严格支配旧 SOTA `lite`）和 `264/294`（`−1.36pp`，`LB95 = −3.40pp`，**−56.8% USD**）。
+- **跨模型提示（`claude-haiku-5-5 max`，`tune58 × 1` 探索性验证）**：Mod 前缀瘦身在 Haiku 上同样生效（首轮 −79%、缓存读 −42%~−58%、调用数 −26%~−40%），费用比为 `0.833×`（`mod-safe-style`，48/58 vs 51/58）和 `0.745×`（`mod-safe-tight`，49/58 vs 51/58）。降幅小于 Sonnet 是因为 Haiku `max` 属于**思考输出主导型**（单题输出 `78.7k`、思考 `64.7k` 占总账单 47.5%，而 Sonnet 是 69.8% 输入/缓存主导），Sonnet 护栏文案刻意保留了全部 `65k` 思考预算；Haiku `max` 上 `0.2.0`（`0.590×`）仍是更强的输出控制基线。
 - 通过 `turn.step` 降低 `effort`（`high`/`medium`/`low`）在 `claude-sonnet-5-5` 上均出现 −8.6pp 以上明显掉点，已排除。
 
 ### 静态 Output Style 候选（2026-11-28）
