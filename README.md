@@ -6,7 +6,7 @@ A Claude Code plugin that cuts API cost on coding tasks by reducing round trips.
 
 中文说明见下方。
 
-**Test candidates (2026-11-30):** new Claude Code native **Mod** prototypes (`mod-safe-tight` ~61% cheaper at +0.00pp on dev×2, `mod-safe-style` ~51% cheaper at +0.86pp, and `mod-max` −74.6% on held-out `confirm98 × 3` with −3.74pp trade-off) alongside the 2026-11-28 static candidates (0.2.0, `lite`, `kv2`) are in [`candidates/`](candidates/README.md), with install and test steps. 最新 Mod 原型与静态测试候选见 [`candidates/`](candidates/README.md)。
+**Test candidates (2026-11-30, held-out `confirm98 × 3` confirmed):** new Claude Code native **Mod** prototypes — `mod-safe-style` (**0.481× Kimi / 0.471× Anthropic USD**, −52.9% cost, `266/294` vs `268/294`, `LB95 = −1.70pp`, passes −2pp/−3pp/−5pp gates), `mod-safe-tight` (**0.440× Kimi / 0.432× USD**, −56.8% cost, `264/294`, `LB95 = −3.40pp`, passes −5pp gate), and `mod-max` (**0.254× / 0.252×**, −74.8% cost, −3.74pp) — alongside the 2026-11-28 static candidates (`0.2.0`, `lite`, `kv2`) are in [`candidates/`](candidates/README.md). 最新 Mod 原型（已完成 `confirm98 × 3` 留出确认）见 [`candidates/`](candidates/README.md)。
 
 ## What it does
 
