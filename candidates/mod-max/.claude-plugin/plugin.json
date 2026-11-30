@@ -1,0 +1,9 @@
+{
+  "name": "token-saver",
+  "version": "0.3.0-mod-max",
+  "description": "Test prototype: maximum-savings Mod + Minimal style (0.254x Kimi / 0.252x Anthropic USD on held-out confirm98 x 3, 98/98 tasks cheaper, -3.74pp resolve delta). Not the marketplace release.",
+  "author": {
+    "name": "token-saver contributors"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "token-saver",
+  "version": "0.3.0-mod-safe-style",
+  "description": "Test prototype: conservative thoroughness-first Mod (~51% cost reduction, +0.86pp on tune58 x 2; confirm98 x 3 in progress). Not the marketplace release.",
+  "author": {
+    "name": "token-saver contributors"
+  },
+  "license": "MIT"
+}

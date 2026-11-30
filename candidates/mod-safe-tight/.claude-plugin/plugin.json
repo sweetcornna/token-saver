@@ -1,0 +1,9 @@
+{
+  "name": "token-saver",
+  "version": "0.3.0-mod-safe-tight",
+  "description": "Test prototype: native Claude Code Mod prefix slimming (~89% smaller Turn-1 body) + thoroughness-first output style (~61% cost reduction, +0.00pp on tune58 x 2; confirm98 x 3 in progress). Not the marketplace release.",
+  "author": {
+    "name": "token-saver contributors"
+  },
+  "license": "MIT"
+}
